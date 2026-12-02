@@ -2150,7 +2150,7 @@ function exportLevel() {
       }
 
       // if a regular tile has anything, remove the regular tile code
-      if (rowArray[boardCol].includes(tilesCodes['regular_tile']) && rowArray[boardCol].length > 3) {
+      if (rowArray[boardCol].indexOf(tilesCodes['regular_tile']) % 3 === 0 && rowArray[boardCol].length > 3) {
         const start = rowArray[boardCol].indexOf(tilesCodes['regular_tile']);
         rowArray[boardCol] = rowArray[boardCol].slice(0, start) + rowArray[boardCol].slice(start + tilesCodes['regular_tile'].length);
       }
