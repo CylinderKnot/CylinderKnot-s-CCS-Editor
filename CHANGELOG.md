@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+I'm surprised this bug took so long to surface:
+- Fixed an obscure level exporter bug in which certain combinations of tiles, blockers, and other elements incorrectly satisfied the check for redundant regular tiles, causing the tile map to export incorrectly
+
 ## 0.5.0
 The statistics update is finally here!
 - Added a function that collects and returns statistics based on the board's contents
