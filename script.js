@@ -45,7 +45,7 @@ const VISUAL_LAYERS = [
 const COLORABLE = [
   'candy_random', 'striped_horizontal_random', 'striped_vertical_random', 'wrapped_random', 'bomb_random', 'key_random',
   'mystery_candy_random', 'chameleon_candy_random', 'extra_time_candy_random', 'extra_moves_candy_random', 'lucky_candy_random',
-  'jelly_fish_random', 'jelly_fish_striped_random', 'jelly_fish_wrapped_random', 'jelly_fish_color_bomb_random'
+  'jelly_fish_random', 'jelly_fish_striped_random', 'jelly_fish_wrapped_random', 'jelly_fish_color_bomb_random', 'frog_random'
 ];
 
 const COLORS_TO_PAINT = ['candy_random_ui', 'candy_blue', 'candy_green', 'candy_orange', 'candy_purple', 'candy_red', 'candy_yellow'];
@@ -77,6 +77,7 @@ const SUGAR_COATABLE = [
   'toffee_swirl_3',
   'toffee_swirl_4',
   'toffee_swirl_5',
+  'frog_random', 'frog_blue', 'frog_green', 'frog_orange', 'frog_purple', 'frog_red', 'frog_yellow'
 ];
 
 let currentLayer = 'tiles';
@@ -260,6 +261,12 @@ function initializeElementInformationInputs() {
 }
 
 initializeElementInformationInputs();
+
+function initializeFrogStomachSizeInput() {
+  document.getElementById('frog-stomach-size').value = '';
+}
+
+initializeFrogStomachSizeInput();
 
 function createNewBoard() {
   // Initialize layer dimensions
@@ -1637,6 +1644,7 @@ function generateBoardStatistics() {
     'jelly_fish_striped': 0,
     'jelly_fish_wrapped': 0,
     'jelly_fish_color_bomb': 0,
+    'frog': 0,
     'color_bomb': 0, // Candies and Blockers - Candies (not colorable)
     'coconut_wheel': 0,
     'ufo': 0,
@@ -1682,6 +1690,7 @@ function generateBoardStatistics() {
     'magic_mixer': 0,
     'gumball_machine': 0,
     'toffee_tornado': 0,
+    'chocolate_frog': 0,
     'cake_bomb_top_left': 0, // Candies and Blockers - Large Blockers
     'mall-o-matic_head': 0,
     'citrus_chew_top_left': 0,
@@ -2041,6 +2050,8 @@ function exportLevel() {
         'magic_mixer': '062',
         'gumball_machine': '230',
         'toffee_tornado': '037',
+        'frog_random': '036',
+        'chocolate_frog': '053',
         'cake_bomb_top_left': '035', 'cake_bomb_top_right': '035', 'cake_bomb_bottom_left': '035', 'cake_bomb_bottom_right': '035',
         'mall-o-matic_head': '231', 'mall-o-matic_tail': '231',
         'citrus_chew_top_left': '233', 'citrus_chew_top_right': '233', 'citrus_chew_bottom_left': '233', 'citrus_chew_bottom_right': '233',
@@ -2396,6 +2407,11 @@ function exportLevel() {
   const sugarCoatLayers = document.getElementById('sugar-coat-spawn-layers').value;
   if (sugarCoatLayers !== '') {
     level['shieldLevel'] = Number(sugarCoatLayers);
+  }
+
+  const frogStomachSize = document.getElementById('frog-stomach-size').value;
+  if (frogStomachSize !== '') {
+    level['frogStomachSize'] = Number(frogStomachSize);
   }
 
   return level;
