@@ -21,7 +21,7 @@
       <div class="navbar">
         <div class="navbar-item-container">
           <div class="navbar-flex">
-            <p class="title-text">CYLINDERKNOT'S CCS EDITOR ver. 0.5.1</p>
+            <p class="title-text">CYLINDERKNOT'S CCS EDITOR ver. 0.5.2</p>
           </div>
           <div class="navbar-flex">
             <input type="radio" name="drawing-mode" id="drawing-mode-draw" onclick="selectDrawingMode(this)" value="draw" />
@@ -131,7 +131,7 @@
             </tr>
             <tr id="dropdown_candies_blockers" class="dropdown-contents" style="display: none">
               <td colspan="3">
-                <p>Colors (you can only modify existing candies)</p>
+                <p>Colors (you can only modify existing candies and frogs)</p>
                 <div class="elements-container">
                   <div class="select-element" element="candy_random_ui" gamelayer="candies_blockers"></div>
                   <div class="select-element" element="candy_blue" gamelayer="candies_blockers"></div>
@@ -141,7 +141,7 @@
                   <div class="select-element" element="candy_red" gamelayer="candies_blockers"></div>
                   <div class="select-element" element="candy_yellow" gamelayer="candies_blockers"></div>
                 </div>
-                <p>Candies (semi-implemented)</p>
+                <p>Candies (you may color most of these)</p>
                 <div class="elements-container">
                   <div class="select-element" element="candy_random" gamelayer="candies_blockers"></div>
                   <div class="select-element" element="striped_horizontal_random" gamelayer="candies_blockers"></div>
@@ -210,7 +210,11 @@
                   <div class="select-element" element="gumball_machine" gamelayer="candies_blockers"></div>
                   <div class="select-element" element="toffee_tornado" gamelayer="candies_blockers"></div>
                 </div>
-                <p>Frog (not yet implemented)</p>
+                <p>Frog (you may color a non-chocolate frog)</p>
+                <div class="elements-container">
+                  <div class="select-element" element="frog_random" gamelayer="candies_blockers"></div>
+                  <div class="select-element" element="chocolate_frog" gamelayer="candies_blockers"></div>
+                </div>
                 <p>Large Blockers (semi-implemented)</p>
                 <div class="elements-container">
                   <div class="select-element" element="cake_bomb_ui" gamelayer="candies_blockers"></div>
@@ -937,6 +941,21 @@
                 <td><input type="number" class="spawn-information-input" id="sugar-coat-spawn-layers" /></td>
               </tr>
             </tbody>
+          </table>
+        </div>
+        <div>
+          <p class="config-panel-header">FROG INFORMATION</p>
+        </div>
+        <div class="config-panel-section" id="config-panel-frog-information">
+          <table>
+            <tr>
+              <td>
+                <p>Stomach size:</p>
+              </td>
+              <td>
+                <input type="number" name="frog-stomach-size" id="frog-stomach-size" />
+              </td>
+            </tr>
           </table>
         </div>
       </div>
