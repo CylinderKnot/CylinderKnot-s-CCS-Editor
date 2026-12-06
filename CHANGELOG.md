@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2
+The "frogs go mlem mlem" update:
+- Added frogs and chocolate frogs
+- Added frog stomach size to the right panel
+- Updated some section text in the Candies and Blockers dropdown
+
 ## 0.5.1
 I'm surprised this bug took so long to surface:
 - Fixed an obscure level exporter bug in which certain combinations of tiles, blockers, and other elements incorrectly satisfied the check for redundant regular tiles, causing the tile map to export incorrectly
